@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=32&duration=2800&pause=2000&color=A9FEF7&center=true&vCenter=true&width=940&lines=Hi+👋%2C+I'm+Naufal+Rafiif+Irwan;A+passionate+backend+developer+from+Indonesia;Laravel+%26+Web+Development+Enthusiast+🚀" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=32&duration=2800&pause=2000&color=A9FEF7&center=true&vCenter=true&width=940&lines=Hi+👋%2C+I'm+Naufal+Rafiif+Irwan;A+passionate+backend+developer+from+Indonesia;Backend+%26+Web+Development+Enthusiast+🚀" alt="Typing SVG" />
 </div>
 
 <h1 align="center">Hi 👋, I'm Naufal Rafiif Irwan</h1>
