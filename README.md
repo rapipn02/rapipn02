@@ -60,13 +60,15 @@ fuel: Coffee ☕ + Clean Code
 
 ---
 
-### `>_` Featured Work
+### `>_` Latest Projects
 
+<!-- LATEST_PROJECTS:START -->
 <div align="center">
   <a href="https://github.com/rapipn02/niranta-pengabdian-masyarakat">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=niranta-pengabdian-masyarakat&theme=dracula&hide_border=true" alt="Niranta Pengabdian Masyarakat" />
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=niranta-pengabdian-masyarakat&theme=dracula&hide_border=true" alt="niranta-pengabdian-masyarakat" />
   </a>
 </div>
+<!-- LATEST_PROJECTS:END -->
 
 ---
 
