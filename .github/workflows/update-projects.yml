@@ -1,0 +1,75 @@
+name: Update Latest Projects
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Otomatis jalan setiap 6 jam
+  workflow_dispatch:       # Bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest repos & update README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+
+          async function run() {
+            const username = 'rapipn02';
+            const res = await fetch(
+              `https://api.github.com/users/${username}/repos?sort=pushed&direction=desc&per_page=15`,
+              {
+                headers: {
+                  'User-Agent': 'github-actions-readme-updater',
+                  'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
+                }
+              }
+            );
+
+            if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+            const repos = await res.json();
+
+            // Ambil 4 repo publik terbaru (skip fork & repo profil sendiri)
+            const latest = repos
+              .filter(r => !r.fork && !r.private && r.name.toLowerCase() !== username.toLowerCase())
+              .slice(0, 4);
+
+            const cards = latest
+              .map(r =>
+                `  <a href="${r.html_url}">\n` +
+                `    <img src="https://github-readme-stats.vercel.app/api/pin/?username=${username}&repo=${r.name}&theme=dracula&hide_border=true" alt="${r.name}" />\n` +
+                `  </a>`
+              )
+              .join('\n');
+
+            const block = `<!-- LATEST_PROJECTS:START -->\n<div align="center">\n${cards}\n</div>\n<!-- LATEST_PROJECTS:END -->`;
+
+            const readme = fs.readFileSync('README.md', 'utf8');
+            const updated = readme.replace(
+              /<!-- LATEST_PROJECTS:START -->[\s\S]*?<!-- LATEST_PROJECTS:END -->/,
+              block
+            );
+
+            fs.writeFileSync('README.md', updated);
+          }
+
+          run().catch(err => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit & Push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || (git commit -m "chore: update latest projects" && git push)
