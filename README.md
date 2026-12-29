@@ -64,6 +64,9 @@ fuel: Coffee ☕ + Clean Code
 
 <!-- LATEST_PROJECTS:START -->
 <div align="center">
+  <a href="https://github.com/rapipn02/SmartSHIEQ">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=SmartSHIEQ&theme=dracula&hide_border=true" alt="SmartSHIEQ" />
+  </a>
   <a href="https://github.com/rapipn02/porto">
     <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=porto&theme=dracula&hide_border=true" alt="porto" />
   </a>
@@ -72,9 +75,6 @@ fuel: Coffee ☕ + Clean Code
   </a>
   <a href="https://github.com/rapipn02/SATU">
     <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=SATU&theme=dracula&hide_border=true" alt="SATU" />
-  </a>
-  <a href="https://github.com/rapipn02/siberut">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=rapipn02&repo=siberut&theme=dracula&hide_border=true" alt="siberut" />
   </a>
 </div>
 <!-- LATEST_PROJECTS:END -->
